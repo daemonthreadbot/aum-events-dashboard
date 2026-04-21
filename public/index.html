@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <title>OML Event Log</title>
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <div class="container">
+ <header>
+ <h1>OML Event Log</h1>
+ <div class="header-controls">
+ <button id="refresh-btn" class="btn" title="Refresh data">↻ Refresh</button>
+ <label class="auto-refresh">
+ <input type="checkbox" id="auto-refresh"> Auto (30s)
+ </label>
+ </div>
+ </header>
+
+ <nav class="tabs">
+ <button class="tab active" data-tab="events">Events <span class="tab-badge" id="events-badge"></span></button>
+ <button class="tab" data-tab="state">State</button>
+ <button class="tab" data-tab="artifacts">Artifacts <span class="tab-badge" id="artifacts-badge"></span></button>
+ </nav>
+
+ <main>
+ <!-- Events Tab -->
+ <div id="events-tab" class="tab-content active">
+ <!-- Pending Tasks Banner -->
+ <div id="pending-banner" class="pending-banner">
+ <div class="pending-banner-icon">Pending</div>
+ <div>
+ <strong><span id="pending-count-banner">0</span> pending tasks</strong> awaiting completion
+ </div>
+ </div>
+
+ <div class="filters">
+ <input type="text" id="search-input" placeholder="Search events..." autofocus>
+ <select id="domain-filter"><option value="">All Domains</option></select>
+ <select id="tag-filter"><option value="">All Tags</option></select>
+ <select id="status-filter">
+ <option value="">All Statuses</option>
+ <option value="done"> Done</option>
+ <option value="requested">Requested</option>
+ <option value="in-progress"> In Progress</option>
+ <option value="blocked"> Blocked</option>
+ </select>
+ <button id="sort-btn" class="btn btn-sm" title="Toggle sort order">↓ Newest</button>
+ <button id="clear-filters" class="btn btn-sm btn-muted" title="Clear all filters"> Clear</button>
+ </div>
+
+ <div class="stats">
+ <div class="stat"><span class="stat-label">Total</span><span class="stat-value" id="total-events">0</span></div>
+ <div class="stat"><span class="stat-label">Done</span><span class="stat-value status-done" id="done-count">0</span></div>
+ <div class="stat"><span class="stat-label">Requested</span><span class="stat-value status-requested" id="requested-count">0</span></div>
+ <div class="stat"><span class="stat-label">In Progress</span><span class="stat-value status-in-progress" id="in-progress-count">0</span></div>
+ <div class="stat"><span class="stat-label">Blocked</span><span class="stat-value status-blocked" id="blocked-count">0</span></div>
+ </div>
+
+ <div id="events-list" class="events-list"></div>
+ </div>
+
+ <!-- State Tab -->
+ <div id="state-tab" class="tab-content">
+ <div id="state-content" class="markdown-content"></div>
+ </div>
+
+ <!-- Artifacts Tab -->
+ <div id="artifacts-tab" class="tab-content">
+ <div id="artifacts-list" class="artifacts-list"></div>
+ <div id="artifact-viewer" class="artifact-viewer">
+ <div class="artifact-viewer-header">
+ <h3 id="artifact-title"></h3>
+ <button class="btn btn-sm btn-muted" id="close-viewer"> Close</button>
+ </div>
+ <div id="artifact-body"></div>
+ </div>
+ </div>
+ </main>
+ </div>
+
+ <script src="app.js"></script>
+</body>
+</html>

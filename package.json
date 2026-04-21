@@ -1,0 +1,26 @@
+{
+  "name": "oml-event-log",
+  "version": "2.0.0",
+  "description": "Writable lifecycle event log + dashboard for LLM agents. Survives context losses, failed runs, and session restarts.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "init-db": "node scripts/init-db.js",
+    "install-skill": "node scripts/install-skill.js"
+  },
+  "keywords": [
+    "oml",
+    "openclaw",
+    "event-log",
+    "events",
+    "dashboard",
+    "sqlite",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^11.10.0",
+    "express": "^4.18.2",
+    "marked": "^11.1.1"
+  }
+}
